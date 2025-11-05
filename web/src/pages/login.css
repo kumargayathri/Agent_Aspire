@@ -1,0 +1,200 @@
+/* Login.css */
+.container {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #36c0ff 0%, #26eecf 100%);
+  /* background: linear-gradient(135deg, #35b8ee 20%, #29e6cd 50%); */
+  font-family: "Poppins", sans-serif;
+}
+
+.login-flex-layout {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: linear-gradient(135deg, #36c0ff 0%, #26eecf 100%);
+  font-family: "Poppins", sans-serif;
+  position: relative;
+}
+
+.login-side-header {
+  flex: 1.2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  padding-right: 5vw;
+  min-width: 320px;
+  max-width: 520px;
+}
+
+.login-app-logo-large {
+  width: 70px;
+  height: 70px;
+  margin-bottom: 18px;
+  filter: drop-shadow(0 2px 12px #36c0ff33);
+}
+
+.login-app-title-side {
+  font-size: 2.1rem;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: 1.2px;
+  text-shadow: 0 4px 18px #26eecf, 0 1px 0 #36c0ff, 0 0 2px #222, 0 0 8px #26eecf;
+  line-height: 1.18;
+  text-align: right;
+  background: none;
+  margin-bottom: 10px;
+  pointer-events: auto;
+}
+
+.card {
+  background-color: #ffffff;
+  padding: 40px 36px 32px 36px;
+  border-radius: 16px;
+  box-shadow: 0 8px 32px 0 rgba(54,192,255,0.18);
+  width: 370px;
+  text-align: center;
+  animation: fadeIn 0.5s ease-in-out;
+  border: 1.5px solid #36c0ff;
+  background: rgba(255,255,255,0.98);
+  backdrop-filter: blur(2px);
+  margin-left: 2vw;
+  min-width: 340px;
+  max-width: 400px;
+}
+
+.title {
+  margin-bottom: 20px;
+  color: #36c0ff;
+  font-weight: 700;
+  font-size: 1.5rem;
+  letter-spacing: 1px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.input {
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1.5px solid #36c0ff;
+  font-size: 16px;
+  outline: none;
+  transition: border 0.3s, box-shadow 0.3s;
+  background: #fafdff;
+}
+
+.input:focus {
+  border-color: #26eecf;
+  box-shadow: 0 0 8px #36c0ff33;
+}
+
+.button {
+  padding: 10px;
+  background: linear-gradient(135deg, #36c0ff 0%, #26eecf 100%);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s, box-shadow 0.18s;
+  box-shadow: 0 2px 8px rgba(54,192,255,0.10);
+  letter-spacing: 0.5px;
+}
+
+.button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.button:hover:not(:disabled) {
+  background: linear-gradient(135deg, #26eecf 0%, #36c0ff 100%);
+  box-shadow: 0 4px 16px rgba(38,238,207,0.13);
+}
+
+.error {
+  color: #e53935;
+  margin-top: 15px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+}
+
+@media (max-width: 500px) {
+  .card {
+    padding: 18px 6px 16px 6px;
+    width: 98vw;
+    min-width: 0;
+  }
+  .title {
+    font-size: 1.1rem;
+  }
+  .input, .button {
+    font-size: 14px;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.login-app-header {
+  position: absolute;
+  top: 38px;
+  left: 0;
+  width: 100vw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.login-app-logo {
+  width: 54px;
+  height: 54px;
+  margin-bottom: 6px;
+  filter: drop-shadow(0 2px 8px #36c0ff33);
+}
+
+.login-app-title {
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  margin-bottom: 10px;
+  pointer-events: auto;
+  color: #fff;
+  text-shadow: 0 2px 12px #26eecf, 0 1px 0 #36c0ff, 0 0 2px #222, 0 0 8px #26eecf;
+  background: none;
+  -webkit-background-clip: initial;
+  -webkit-text-fill-color: initial;
+  background-clip: initial;
+}
+
+@media (max-width: 600px) {
+  .login-app-header {
+    top: 18px;
+  }
+  .login-app-title {
+    font-size: 1.05rem;
+  }
+  .login-app-logo {
+    width: 38px;
+    height: 38px;
+  }
+}
