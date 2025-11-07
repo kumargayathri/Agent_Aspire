@@ -42,11 +42,11 @@ export const fetchRangesByAge = async (age) => {
 
     const bpOptions = bpData
       ? [
-          { id: bpData.id, label: `Normal (${bpData.normal_min}–${bpData.normal_max})`, value: "Normal" },
-          { id: bpData.id, label: `Elevated (${bpData.elevated_min}–${bpData.elevated_max})`, value: "Elevated" },
-          { id: bpData.id, label: `Stage 1 (${bpData.stage1_min}–${bpData.stage1_max})`, value: "Stage 1" },
-          { id: bpData.id, label: `Stage 2 (${bpData.stage2_min}–${bpData.stage2_max})`, value: "Stage 2" },
-          { id: bpData.id, label: `Crisis (${bpData.crisis_min}–${bpData.crisis_max})`, value: "Crisis" },
+          { id: bpData.id, label: `Normal (${bpData.normal_sys_max}–${bpData.normal_dia_max})`, value: "Normal" },
+          { id: bpData.id, label: `Elevated (${bpData.elevated_sys_max}–${bpData.elevated_dia_max})`, value: "Elevated" },
+          { id: bpData.id, label: `Stage 1 (${bpData.stage1_sys_max}–${bpData.stage1_dia_max})`, value: "Stage 1" },
+          { id: bpData.id, label: `Stage 2 (${bpData.stage2_sys_max}–${bpData.stage2_dia_max})`, value: "Stage 2" },
+          { id: bpData.id, label: `Crisis (${bpData.crisis_sys_max}–${bpData.crisis_dia_max})`, value: "Crisis" },
         ]
       : [];
 

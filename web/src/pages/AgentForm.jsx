@@ -23,7 +23,7 @@ const AgentForm = () => {
     gender: "",
     race: "",
     weight_from: "",
-    weight_to: "",
+    // weight_to: "",
     weight_change_type: "",
     weight_freq: "",
     hr_range_id: "",
@@ -202,11 +202,11 @@ const AgentForm = () => {
         if (bpRes.data) {
           const d = bpRes.data;
           setBpOptions([
-            { id: d.id, label: `Normal (${d.normal_min}–${d.normal_max})`, value: 'Normal', min: d.normal_min, max: d.normal_max },
-            { id: d.id, label: `Elevated (${d.elevated_min}–${d.elevated_max})`, value: 'Elevated', min: d.elevated_min, max: d.elevated_max },
-            { id: d.id, label: `Stage 1 (${d.stage1_min}–${d.stage1_max})`, value: 'Stage 1', min: d.stage1_min, max: d.stage1_max },
-            { id: d.id, label: `Stage 2 (${d.stage2_min}–${d.stage2_max})`, value: 'Stage 2', min: d.stage2_min, max: d.stage2_max },
-            { id: d.id, label: `Crisis (${d.crisis_min}–${d.crisis_max})`, value: 'Crisis', min: d.crisis_min, max: d.crisis_max }
+            { id: d.id, label: `Normal (${d.normal_sys_max}–${d.normal_dia_max})`, value: 'Normal', min: d.normal_sys_max, max: d.normal_dia_max },
+            { id: d.id, label: `Elevated (${d.elevated_sys_max}–${d.elevated_dia_max})`, value: 'Elevated', min: d.elevated_sys_max, max: d.elevated_dia_max },
+            { id: d.id, label: `Stage 1 (${d.stage1_sys_max}–${d.stage1_dia_max})`, value: 'Stage 1', min: d.stage1_sys_max, max: d.stage1_dia_max },
+            { id: d.id, label: `Stage 2 (${d.stage2_sys_max}–${d.stage2_dia_max})`, value: 'Stage 2', min: d.stage2_sys_max, max: d.stage2_dia_max },
+            { id: d.id, label: `Crisis (${d.crisis_sys_max}–${d.crisis_dia_max})`, value: 'Crisis', min: d.crisis_sys_max, max: d.crisis_dia_max }
           ]);
           setFormData(prev => ({
             ...prev,
@@ -308,7 +308,7 @@ const AgentForm = () => {
         ...formData,
         age: parseInt(formData.age) || 0,
         weight_from: parseFloat(formData.weight_from) || null,
-        weight_to: parseFloat(formData.weight_to) || null,
+        // weight_to: parseFloat(formData.weight_to) || null,
         weight_freq: parseInt(formData.weight_freq) || 0,
         hr_range_id: formData.hr_range_id || undefined,
         bp_range_id: formData.bp_range_id || undefined,
@@ -427,27 +427,16 @@ const AgentForm = () => {
             </div>
 
             {/* Row 2 */}
-            <div>
-              <label>Weight From (lbs)</label>
-              <input
-                type="number"
-                name="weight_from"
-                value={formData.weight_from}
-                onChange={handleChange}
-                placeholder="e.g. 132"
-              />
-            </div>
-            <div>
-              <label>Weight To (lbs)</label>
-              <input
-                type="number"
-                name="weight_to"
-                value={formData.weight_to}
-                onChange={handleChange}
-                placeholder="e.g. 165"
-              />
-            </div>
-            
+             <div>
+            <label>Weight (lbs)</label>
+            <input
+              type="number"
+              name="weight"
+              value={formData.weight}
+              onChange={handleChange}
+              placeholder="e.g. 132"
+            />
+          </div>
             <div>
               <label>Weight Change Type</label>
               <select
@@ -471,6 +460,30 @@ const AgentForm = () => {
                 placeholder="e.g. 7"
               />
             </div>
+            {formData.weight_change_type && (formData.weight_change_type === "Increase" || formData.weight_change_type === "Decrease" || formData.weight_change_type === "Random") && (
+              <>
+                <div>
+                  <label>Weight Changed From (lbs)</label>
+                  <input
+                    type="number"
+                    name="weight_changed_from"
+                    value={formData.weight_changed_from}
+                    onChange={handleChange}
+                    placeholder="e.g. 1"
+                  />
+                </div>
+                <div>
+                  <label>Weight Changed To (lbs)</label>
+                  <input
+                    type="number"
+                    name="weight_changed_to"
+                    value={formData.weight_changed_to}
+                    onChange={handleChange}
+                    placeholder="e.g. 2"
+                  />
+                </div>
+              </>
+            )}
             <div
               id="weightChangeHint"
               style={{
@@ -642,7 +655,7 @@ const AgentForm = () => {
                   />
                   <small>BP</small>
                 </div>
-                <div className="freq-box">
+                {/* <div className="freq-box">
                   <input
                     type="number"
                     name="sleep_freq"
@@ -651,7 +664,7 @@ const AgentForm = () => {
                     placeholder="Sleep"
                   />
                   <small>Sleep</small>
-                </div>
+                </div> */}
                 <div className="freq-box">
                   <input
                     type="number"

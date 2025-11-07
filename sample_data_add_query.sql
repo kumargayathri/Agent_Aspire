@@ -41,86 +41,7 @@ VALUES (80, 100, 56, 79, 52, 55, 80);
 COMMIT;
 SELECT * FROM AGENT_HEART_RATE_RANGES;
 ---------------------------------------------------------
-CREATE TABLE AGENT_BP_RANGES (
-    id NUMBER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    age_min NUMBER,
-    age_max NUMBER,
-    normal_min NUMBER,
-    normal_max NUMBER,
-    elevated_min NUMBER,
-    elevated_max NUMBER,
-    stage1_min NUMBER,
-    stage1_max NUMBER,
-    stage2_min NUMBER,
-    stage2_max NUMBER,
-    crisis_min NUMBER,
-    crisis_max NUMBER
-);
 
-INSERT INTO AGENT_BP_RANGES (
-    age_min, age_max,
-    normal_min, normal_max,
-    elevated_min, elevated_max,
-    stage1_min, stage1_max,
-    stage2_min, stage2_max,
-    crisis_min, crisis_max
-) VALUES (20, 29, 120, 79, 125, 79, 130, 85, 140, 90, 180, 120);
-
-INSERT INTO AGENT_BP_RANGES (
-    age_min, age_max,
-    normal_min, normal_max,
-    elevated_min, elevated_max,
-    stage1_min, stage1_max,
-    stage2_min, stage2_max,
-    crisis_min, crisis_max
-) VALUES (30, 39, 122, 80, 127, 79, 132, 86, 142, 91, 180, 120);
-
-INSERT INTO AGENT_BP_RANGES (
-    age_min, age_max,
-    normal_min, normal_max,
-    elevated_min, elevated_max,
-    stage1_min, stage1_max,
-    stage2_min, stage2_max,
-    crisis_min, crisis_max
-) VALUES (40, 49, 125, 83, 129, 80, 135, 87, 145, 92, 180, 120);
-
-INSERT INTO AGENT_BP_RANGES (
-    age_min, age_max,
-    normal_min, normal_max,
-    elevated_min, elevated_max,
-    stage1_min, stage1_max,
-    stage2_min, stage2_max,
-    crisis_min, crisis_max
-) VALUES (50, 59, 129, 85, 132, 82, 137, 88, 147, 93, 180, 120);
-
-INSERT INTO AGENT_BP_RANGES (
-    age_min, age_max,
-    normal_min, normal_max,
-    elevated_min, elevated_max,
-    stage1_min, stage1_max,
-    stage2_min, stage2_max,
-    crisis_min, crisis_max
-) VALUES (60, 69, 135, 88, 138, 84, 140, 89, 150, 94, 180, 120);
-
-INSERT INTO AGENT_BP_RANGES (
-    age_min, age_max,
-    normal_min, normal_max,
-    elevated_min, elevated_max,
-    stage1_min, stage1_max,
-    stage2_min, stage2_max,
-    crisis_min, crisis_max
-) VALUES (70, 79, 138, 89, 140, 85, 142, 90, 152, 95, 180, 120);
-
-INSERT INTO AGENT_BP_RANGES (
-    age_min, age_max,
-    normal_min, normal_max,
-    elevated_min, elevated_max,
-    stage1_min, stage1_max,
-    stage2_min, stage2_max,
-    crisis_min, crisis_max
-) VALUES (80, 150, 140, 90, 142, 86, 145, 91, 155, 96, 180, 120);
-
-COMMIT;
 -------------------------------------------------------------------
 CREATE TABLE AGENT_STEP_RANGES (
     id NUMBER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
@@ -343,3 +264,154 @@ UPDATE agents SET status = 'active' WHERE status IS NULL;
 ALTER TABLE agents ADD created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP;
 
 COMMIT;
+-------------------------------------------------------------------------
+CREATE TABLE AGENT_HR_RANDOM_DATA (
+        ID NUMBER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+        AGENT_ID NUMBER NOT NULL,
+        HEART_RATE_VALUE NUMBER(5),
+        RECORDED_AT TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        CREATED_AT TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        FOREIGN KEY (AGENT_ID) REFERENCES AGENTS(ID)
+    );
+    
+
+    --------------------------------------------------------------
+DROP TABLE AGENT_BP_RANGES CASCADE CONSTRAINTS;
+COMMIT;
+
+CREATE TABLE  AGENT_BP_RANGES(
+    id NUMBER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    age_min NUMBER,
+    age_max NUMBER,
+    normal_sys_min NUMBER,
+    normal_sys_max NUMBER,
+    normal_dia_min NUMBER,
+    normal_dia_max NUMBER,
+    elevated_sys_min NUMBER,
+    elevated_sys_max NUMBER,
+    elevated_dia_min NUMBER,
+    elevated_dia_max NUMBER,
+    stage1_sys_min NUMBER,
+    stage1_sys_max NUMBER,
+    stage1_dia_min NUMBER,
+    stage1_dia_max NUMBER,
+    stage2_sys_min NUMBER,
+    stage2_sys_max NUMBER,
+    stage2_dia_min NUMBER,
+    stage2_dia_max NUMBER,
+    crisis_sys_min NUMBER,
+    crisis_sys_max NUMBER,
+    crisis_dia_min NUMBER,
+    crisis_dia_max NUMBER
+);
+------------------------------------------
+INSERT INTO AGENT_BP_RANGES (
+    age_min, age_max,
+    normal_sys_min, normal_sys_max, normal_dia_min, normal_dia_max,
+    elevated_sys_min, elevated_sys_max, elevated_dia_min, elevated_dia_max,
+    stage1_sys_min, stage1_sys_max, stage1_dia_min, stage1_dia_max,
+    stage2_sys_min, stage2_sys_max, stage2_dia_min, stage2_dia_max,
+    crisis_sys_min, crisis_sys_max, crisis_dia_min, crisis_dia_max
+)
+VALUES (20, 29, 100, 120, 60, 79, 120, 129, 60, 79, 130, 139, 80, 89, 140, 179, 90, 119, 180, 250, 120, 150);
+INSERT INTO AGENT_BP_RANGES (
+    age_min, age_max,
+    normal_sys_min, normal_sys_max, normal_dia_min, normal_dia_max,
+    elevated_sys_min, elevated_sys_max, elevated_dia_min, elevated_dia_max,
+    stage1_sys_min, stage1_sys_max, stage1_dia_min, stage1_dia_max,
+    stage2_sys_min, stage2_sys_max, stage2_dia_min, stage2_dia_max,
+    crisis_sys_min, crisis_sys_max, crisis_dia_min, crisis_dia_max
+)
+VALUES (
+    30, 39,
+    100, 120, 60, 80,
+    120, 129, 60, 80,
+    130, 139, 80, 89,
+    140, 179, 90, 119,
+    180, 250, 120, 150
+);
+INSERT INTO AGENT_BP_RANGES (
+    age_min, age_max,
+    normal_sys_min, normal_sys_max, normal_dia_min, normal_dia_max,
+    elevated_sys_min, elevated_sys_max, elevated_dia_min, elevated_dia_max,
+    stage1_sys_min, stage1_sys_max, stage1_dia_min, stage1_dia_max,
+    stage2_sys_min, stage2_sys_max, stage2_dia_min, stage2_dia_max,
+    crisis_sys_min, crisis_sys_max, crisis_dia_min, crisis_dia_max
+)
+VALUES (
+   40, 49, 100, 125, 60, 83, 120, 129, 60, 83, 130, 139, 80, 89, 140, 179, 90, 119, 180, 250, 120, 150);
+
+INSERT INTO AGENT_BP_RANGES (
+    age_min, age_max,
+    normal_sys_min, normal_sys_max, normal_dia_min, normal_dia_max,
+    elevated_sys_min, elevated_sys_max, elevated_dia_min, elevated_dia_max,
+    stage1_sys_min, stage1_sys_max, stage1_dia_min, stage1_dia_max,
+    stage2_sys_min, stage2_sys_max, stage2_dia_min, stage2_dia_max,
+    crisis_sys_min, crisis_sys_max, crisis_dia_min, crisis_dia_max
+)
+VALUES (50, 59, 100, 129, 60, 85, 120, 132, 60, 85, 130, 137, 80, 89, 140, 147, 90, 119, 180, 250, 120, 150);
+INSERT INTO AGENT_BP_RANGES (
+    age_min, age_max,
+    normal_sys_min, normal_sys_max, normal_dia_min, normal_dia_max,
+    elevated_sys_min, elevated_sys_max, elevated_dia_min, elevated_dia_max,
+    stage1_sys_min, stage1_sys_max, stage1_dia_min, stage1_dia_max,
+    stage2_sys_min, stage2_sys_max, stage2_dia_min, stage2_dia_max,
+    crisis_sys_min, crisis_sys_max, crisis_dia_min, crisis_dia_max
+)
+VALUES (60, 69, 100, 135, 60, 88, 120, 138, 60, 88, 130, 140, 80, 89, 140, 150, 90, 119, 180, 250, 120, 150);
+INSERT INTO AGENT_BP_RANGES (
+    age_min, age_max,
+    normal_sys_min, normal_sys_max, normal_dia_min, normal_dia_max,
+    elevated_sys_min, elevated_sys_max, elevated_dia_min, elevated_dia_max,
+    stage1_sys_min, stage1_sys_max, stage1_dia_min, stage1_dia_max,
+    stage2_sys_min, stage2_sys_max, stage2_dia_min, stage2_dia_max,
+    crisis_sys_min, crisis_sys_max, crisis_dia_min, crisis_dia_max
+)
+VALUES (70, 79, 100, 138, 60, 89, 120, 140, 60, 89, 130, 142, 80, 95, 140, 152, 90, 119, 180, 250, 120, 150);
+
+INSERT INTO AGENT_BP_RANGES (
+    age_min, age_max,
+    normal_sys_min, normal_sys_max, normal_dia_min, normal_dia_max,
+    elevated_sys_min, elevated_sys_max, elevated_dia_min, elevated_dia_max,
+    stage1_sys_min, stage1_sys_max, stage1_dia_min, stage1_dia_max,
+    stage2_sys_min, stage2_sys_max, stage2_dia_min, stage2_dia_max,
+    crisis_sys_min, crisis_sys_max, crisis_dia_min, crisis_dia_max
+)
+VALUES (80, 120, 100, 140, 60, 90, 120, 142, 60, 86, 130, 145, 80, 91, 140, 155, 90, 119, 180, 250, 120, 150);
+-----------------------------------------------------------------
+CREATE TABLE AGENT_BP_RANDOM_DATA (
+    id NUMBER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    agent_id NUMBER NOT NULL,
+    systolic_value NUMBER NOT NULL,
+    diastolic_value NUMBER NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_agent_bp FOREIGN KEY (agent_id) REFERENCES AGENTS(id)
+);
+------------------------------------------------------------------
+CREATE TABLE AGENT_STEPS_RANDOM_DATA (
+    id NUMBER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    agent_id NUMBER NOT NULL,
+    steps_count NUMBER,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+------------------------------------------------------------------------
+CREATE TABLE AGENT_SPO2_RANDOM_DATA (
+    id NUMBER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    agent_id NUMBER NOT NULL,
+    spo2_value NUMBER,
+    typical_value NUMBER,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+-----------------------------------------------------------------------
+
+ ALTER TABLE AGENTS RENAME COLUMN weight_from TO weight_changed_from;
+ ALTER TABLE AGENTS RENAME COLUMN weight_to TO weight;
+ ALTER TABLE Agents ADD weight_changed_to float;
+ 
+CREATE TABLE AGENT_WEIGHT_RANDOM_DATA (
+    id NUMBER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    agent_id NUMBER NOT NULL,
+    weight FLOAT NOT NULL,
+    created_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+---------------------------------------------------------------------

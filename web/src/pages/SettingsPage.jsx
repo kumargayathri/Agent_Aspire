@@ -115,18 +115,39 @@ const SettingsPage = ({ initialTab = "hr" }) => {
     if (tab === "bp") {
       return (
         <>
-          <input placeholder="Age Min" value={form.age_min || ""} onChange={e => setForm(f => ({ ...f, age_min: e.target.value }))} />
-          <input placeholder="Age Max" value={form.age_max || ""} onChange={e => setForm(f => ({ ...f, age_max: e.target.value }))} />
-          <input placeholder="Normal Min" value={form.normal_min || ""} onChange={e => setForm(f => ({ ...f, normal_min: e.target.value }))} />
-          <input placeholder="Normal Max" value={form.normal_max || ""} onChange={e => setForm(f => ({ ...f, normal_max: e.target.value }))} />
-          <input placeholder="Elevated Min" value={form.elevated_min || ""} onChange={e => setForm(f => ({ ...f, elevated_min: e.target.value }))} />
-          <input placeholder="Elevated Max" value={form.elevated_max || ""} onChange={e => setForm(f => ({ ...f, elevated_max: e.target.value }))} />
-          <input placeholder="Stage1 Min" value={form.stage1_min || ""} onChange={e => setForm(f => ({ ...f, stage1_min: e.target.value }))} />
-          <input placeholder="Stage1 Max" value={form.stage1_max || ""} onChange={e => setForm(f => ({ ...f, stage1_max: e.target.value }))} />
-          <input placeholder="Stage2 Min" value={form.stage2_min || ""} onChange={e => setForm(f => ({ ...f, stage2_min: e.target.value }))} />
-          <input placeholder="Stage2 Max" value={form.stage2_max || ""} onChange={e => setForm(f => ({ ...f, stage2_max: e.target.value }))} />
-          <input placeholder="Crisis Min" value={form.crisis_min || ""} onChange={e => setForm(f => ({ ...f, crisis_min: e.target.value }))} />
-          <input placeholder="Crisis Max" value={form.crisis_max || ""} onChange={e => setForm(f => ({ ...f, crisis_max: e.target.value }))} />
+         <input placeholder="Age Min" value={form.age_min || ""} onChange={e => setForm(f => ({ ...f, age_min: e.target.value }))} />
+<input placeholder="Age Max" value={form.age_max || ""} onChange={e => setForm(f => ({ ...f, age_max: e.target.value }))} />
+
+{/* Normal */}
+<input placeholder="Normal Sys Min" value={form.normal_sys_min || ""} onChange={e => setForm(f => ({ ...f, normal_sys_min: e.target.value }))} />
+<input placeholder="Normal Sys Max" value={form.normal_sys_max || ""} onChange={e => setForm(f => ({ ...f, normal_sys_max: e.target.value }))} />
+<input placeholder="Normal Dia Min" value={form.normal_dia_min || ""} onChange={e => setForm(f => ({ ...f, normal_dia_min: e.target.value }))} />
+<input placeholder="Normal Dia Max" value={form.normal_dia_max || ""} onChange={e => setForm(f => ({ ...f, normal_dia_max: e.target.value }))} />
+
+{/* Elevated */}
+<input placeholder="Elevated Sys Min" value={form.elevated_sys_min || ""} onChange={e => setForm(f => ({ ...f, elevated_sys_min: e.target.value }))} />
+<input placeholder="Elevated Sys Max" value={form.elevated_sys_max || ""} onChange={e => setForm(f => ({ ...f, elevated_sys_max: e.target.value }))} />
+<input placeholder="Elevated Dia Min" value={form.elevated_dia_min || ""} onChange={e => setForm(f => ({ ...f, elevated_dia_min: e.target.value }))} />
+<input placeholder="Elevated Dia Max" value={form.elevated_dia_max || ""} onChange={e => setForm(f => ({ ...f, elevated_dia_max: e.target.value }))} />
+
+{/* Stage 1 */}
+<input placeholder="Stage1 Sys Min" value={form.stage1_sys_min || ""} onChange={e => setForm(f => ({ ...f, stage1_sys_min: e.target.value }))} />
+<input placeholder="Stage1 Sys Max" value={form.stage1_sys_max || ""} onChange={e => setForm(f => ({ ...f, stage1_sys_max: e.target.value }))} />
+<input placeholder="Stage1 Dia Min" value={form.stage1_dia_min || ""} onChange={e => setForm(f => ({ ...f, stage1_dia_min: e.target.value }))} />
+<input placeholder="Stage1 Dia Max" value={form.stage1_dia_max || ""} onChange={e => setForm(f => ({ ...f, stage1_dia_max: e.target.value }))} />
+
+{/* Stage 2 */}
+<input placeholder="Stage2 Sys Min" value={form.stage2_sys_min || ""} onChange={e => setForm(f => ({ ...f, stage2_sys_min: e.target.value }))} />
+<input placeholder="Stage2 Sys Max" value={form.stage2_sys_max || ""} onChange={e => setForm(f => ({ ...f, stage2_sys_max: e.target.value }))} />
+<input placeholder="Stage2 Dia Min" value={form.stage2_dia_min || ""} onChange={e => setForm(f => ({ ...f, stage2_dia_min: e.target.value }))} />
+<input placeholder="Stage2 Dia Max" value={form.stage2_dia_max || ""} onChange={e => setForm(f => ({ ...f, stage2_dia_max: e.target.value }))} />
+
+{/* Crisis */}
+<input placeholder="Crisis Sys Min" value={form.crisis_sys_min || ""} onChange={e => setForm(f => ({ ...f, crisis_sys_min: e.target.value }))} />
+<input placeholder="Crisis Sys Max" value={form.crisis_sys_max || ""} onChange={e => setForm(f => ({ ...f, crisis_sys_max: e.target.value }))} />
+<input placeholder="Crisis Dia Min" value={form.crisis_dia_min || ""} onChange={e => setForm(f => ({ ...f, crisis_dia_min: e.target.value }))} />
+<input placeholder="Crisis Dia Max" value={form.crisis_dia_max || ""} onChange={e => setForm(f => ({ ...f, crisis_dia_max: e.target.value }))} />
+
         </>
       );
     }

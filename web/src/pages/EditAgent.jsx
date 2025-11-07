@@ -106,11 +106,11 @@ const EditAgent = () => {
       if (bpRes.data) {
         const d = bpRes.data;
         const options = [
-          { id: d.id, label: `Normal (${d.normal_min}–${d.normal_max})`, value: 'Normal' },
-          { id: d.id, label: `Elevated (${d.elevated_min}–${d.elevated_max})`, value: 'Elevated' },
-          { id: d.id, label: `Stage 1 (${d.stage1_min}–${d.stage1_max})`, value: 'Stage 1' },
-          { id: d.id, label: `Stage 2 (${d.stage2_min}–${d.stage2_max})`, value: 'Stage 2' },
-          { id: d.id, label: `Crisis (${d.crisis_min}–${d.crisis_max})`, value: 'Crisis' }
+          { id: d.id, label: `Normal (${d.normal_sys_max}–${d.normal_dia_max})`, value: 'Normal' },
+          { id: d.id, label: `Elevated (${d.elevated_sys_max}–${d.elevated_dia_max})`, value: 'Elevated' },
+          { id: d.id, label: `Stage 1 (${d.stage1_sys_max}–${d.stage1_dia_max})`, value: 'Stage 1' },
+          { id: d.id, label: `Stage 2 (${d.stage2_sys_max}–${d.stage2_dia_max})`, value: 'Stage 2' },
+          { id: d.id, label: `Crisis (${d.crisis_sys_max}–${d.crisis_dia_max})`, value: 'Crisis' }
         ];
         setBpOptions(options);
         setFormData(prev => ({

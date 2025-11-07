@@ -265,10 +265,11 @@ return (
                   <th>Age</th>
                   <th>Gender</th>
                   <th>Race</th>
-                  <th>Weight From</th>
-                  <th>Weight To</th>
+                  <th>Weight</th>
                   <th>Weight Type</th>
                   <th>Weight Freq</th>
+                  <th>Weight Changed From</th>
+                  <th>Weight Changed TO</th>
                   <th>HR Range</th>
                   <th>BP Range</th>
                   <th>Steps Range</th>
@@ -300,10 +301,11 @@ return (
                       <td>{item.age}</td>
                       <td>{item.gender}</td>
                       <td>{item.race}</td>
-                      <td>{item.weight_from}</td>
-                      <td>{item.weight_to}</td>
+                      <td>{item.weight}</td>
                       <td>{item.weight_change_type}</td>
                       <td>{item.weight_freq}</td>
+                      <td>{item.weight_changed_from}</td>
+                      <td>{item.weight_changed_to}</td>
                       <td>{getLabel(item.id, "hrOptions", item.heart_rate_label)}</td>
                       <td>{getLabel(item.id, "bpOptions", item.bp_label)}</td>
                       <td>{getLabel(item.id, "stepOptions", item.step_label)}</td>
